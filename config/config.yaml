@@ -1,0 +1,96 @@
+# SmartSITE Configuration
+# Production-grade configuration for Construction Site Safety Monitoring
+
+# Model Configuration
+model:
+  name: "yolov8m"  # YOLOv8 medium model
+  confidence_threshold: 0.45
+  iou_threshold: 0.50
+  device: "cuda"  # Use GPU if available, fallback to CPU
+  pretrained_weights: "yolov8m.pt"
+
+# Detection Classes
+detection:
+  classes:
+    - person
+    - hardhat
+    - vest
+    - equipment
+    - vehicle
+    - safety_cone
+    - emergency_light
+    - rope
+    - ladder
+  
+  # PPE Classes (subset of main classes for safety focus)
+  ppe_classes:
+    - hardhat
+    - vest
+  
+  # Safety thresholds
+  min_ppe_confidence: 0.50
+  unsafe_distance_threshold: 2.0  # meters
+
+# Video Processing
+video:
+  input_fps: 30
+  output_fps: 15
+  target_width: 1280
+  target_height: 720
+  frame_batch_size: 30
+
+# Database
+database:
+  type: "sqlite"
+  path: "./data/db/smartsite.db"
+  backup_interval: 3600  # seconds
+
+# Alert Configuration
+alerts:
+  enable_real_time: true
+  missing_ppe_alert: true
+  unsafe_behavior_alert: true
+  alert_cooldown: 300  # seconds between same alerts
+  alert_severity_levels:
+    - critical
+    - high
+    - medium
+    - low
+
+# Pattern Learning
+pattern_analysis:
+  enable_pattern_learning: true
+  anomaly_detection: true
+  pattern_history_days: 30
+  min_incidents_for_pattern: 3
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_file: "./logs/smartsite.log"
+  max_log_size: 10485760  # 10MB
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Dashboard
+dashboard:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+  max_display_incidents: 100
+  refresh_interval: 5  # seconds
+
+# Performance
+performance:
+  enable_gpu_acceleration: true
+  batch_processing: true
+  max_workers: 4
+  inference_timeout: 30  # seconds
+
+# Paths
+paths:
+  models: "./data/models"
+  raw_data: "./data/raw"
+  processed_data: "./data/processed"
+  logs: "./logs"
+  exports: "./exports"
