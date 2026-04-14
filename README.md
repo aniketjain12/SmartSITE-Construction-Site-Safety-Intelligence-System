@@ -36,8 +36,7 @@
 
 1. **Create Virtual Environment:**
 ```bash
-cd "c:\Users\anike\Desktop\python\Object Detection"
-.\object detection\Scripts\activate
+cd "c:\Users\....\Scripts\activate
 ```
 
 2. **Navigate to Project:**
